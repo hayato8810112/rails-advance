@@ -1,3 +1,3 @@
 class Event < ApplicationRecord
-  has_many :participants, dependant: :destroy
+  has_many :participants, dependent: :destroy
 end

@@ -8,6 +8,7 @@ class EventsController < ApplicationController
 
   # GET /events/1 or /events/1.json
   def show
+    @participant = @event.participants.build
   end
 
   # GET /events/new

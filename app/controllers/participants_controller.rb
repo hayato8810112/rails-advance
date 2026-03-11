@@ -21,17 +21,19 @@ class ParticipantsController < ApplicationController
 
   # POST /participants or /participants.json
   def create
-    @participant = Participant.new(participant_params)
+    @event = Event.find(params[:event_id])
+    @participant = @event.participants.build(participant_params)
 
     respond_to do |format|
       if @participant.save
-        format.html { redirect_to @participant, notice: "Participant was successfully created." }
+        format.html { redirect_to @event, notice: "Participant was successfully created." }
         format.json { render :show, status: :created, location: @participant }
       else
-        format.html { render :new, status: :unprocessable_entity }
+        format.html { redirect_to @event, alert: @participant.errors.full_messages.join(", ") }
         format.json { render json: @participant.errors, status: :unprocessable_entity }
       end
     end
+
   end
 
   # PATCH/PUT /participants/1 or /participants/1.json

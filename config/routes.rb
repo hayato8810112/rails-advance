@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  namespace :admin do
+    resources :participants, only: [:index, :show]
+  end
+  mount RailsAdmin::Engine => '/admin', as: 'rails_admin'
   devise_for :users
 
   resources :events do

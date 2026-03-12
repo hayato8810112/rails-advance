@@ -1,7 +1,6 @@
 source "https://rubygems.org"
 
 gem "rails", "~> 7.2.2"
-gem "sprockets-rails"
 gem "pg", "~> 1.1"
 gem "puma", ">= 5.0"
 gem "importmap-rails"
@@ -14,7 +13,8 @@ gem "dotenv-rails"
 gem "prism", "1.3.0"
 gem "tailwindcss-rails", "~> 3.3.1"
 gem 'devise', '~> 4.9', '>= 4.9.4'
-
+gem 'rails_admin'
+gem "sprockets-rails", "~> 3.5"
 group :development, :test do
   gem "debug", platforms: %i[mri windows]
   gem "brakeman", require: false

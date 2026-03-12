@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
   <div class="container-fluid">
-    <%= link_to "Event Home", root_path, class: "navbar-brand" %>
+    <%= link_to "ホーム", root_path, class: "navbar-brand" %>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -10,29 +10,28 @@
         <li class="nav-item">
         <% if user_signed_in? %>
             <li>
-            <%= link_to "Create Events", new_event_path, class:"nav-link" %>
+            <%= link_to "新しいイベントを作成する", new_event_path, class:"nav-link" %>
+            </li>
+            <li>
+            <%= link_to "参加者一覧", admin_participants_path, class:"nav-link" %>
             </li>
             <li class="nav-item">
-            <%= button_to "Log out", destroy_user_session_path,
+            <%= button_to "ログアウト", destroy_user_session_path,
                 method: :delete,
                 class: "btn btn-link nav-link" %>
             </li>
         <% else %>
             <li>
-            <%= link_to "Sign Up", new_user_registration_path, class:"nav-link" %>
+            <%= link_to "登録", new_user_registration_path, class:"nav-link" %>
             </li>
             <li class="nav-item">
-            <%= link_to "Login", new_user_session_path, class:"nav-link" %>
+            <%= link_to "ログイン", new_user_session_path, class:"nav-link" %>
             </li>
         <% end %>
         
         
 
       </ul>
-      <form class="d-flex">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
     </div>
   </div>
 </nav>

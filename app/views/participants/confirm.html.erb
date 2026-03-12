@@ -1,0 +1,17 @@
+<div class="container">
+
+  <h1>参加応募が完了しました</h1>
+
+  <% if notice %>
+    <p class="notice"><%= notice %></p>
+  <% end %>
+
+  <p>
+    イベントへの参加を受け付けました。
+  </p>
+
+  <div>
+    <%= link_to "イベント一覧へ戻る", events_path, class: "btn btn-primary" %>
+  </div>
+
+</div>

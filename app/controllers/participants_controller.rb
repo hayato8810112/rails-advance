@@ -26,7 +26,8 @@ class ParticipantsController < ApplicationController
 
     respond_to do |format|
       if @participant.save
-        format.html { redirect_to @event, notice: "Participant was successfully created." }
+        ParticipantMailer.confirmation_mailer(@participant).deliver_now
+        format.html { redirect_to participants_confirm_path, notice: "Participant was successfully created." }
         format.json { render :show, status: :created, location: @participant }
       else
         format.html { redirect_to @event, alert: @participant.errors.full_messages.join(", ") }
@@ -46,6 +47,7 @@ class ParticipantsController < ApplicationController
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @participant.errors, status: :unprocessable_entity }
       end
+
     end
   end
 
@@ -57,6 +59,10 @@ class ParticipantsController < ApplicationController
       format.html { redirect_to participants_path, notice: "Participant was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
+  end
+
+  def confirm
+
   end
 
   private

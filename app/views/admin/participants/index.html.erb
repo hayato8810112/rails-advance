@@ -1,19 +1,18 @@
-<h1>参加者一覧</h1>
+<h1><%= @event.title %> の参加者一覧</h1>
 
 <table>
   <thead>
     <tr>
       <th>名前</th>
-      <th>メール</th>
-      <th>参加イベント</th>
+      <th>Email</th>
     </tr>
   </thead>
+
   <tbody>
     <% @participants.each do |p| %>
       <tr>
-        <td><%= link_to p.name, admin_participant_path(p), class: "ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %></td>
+        <td><%= p.name %></td>
         <td><%= p.email %></td>
-        <td><%= p.event.title %></td>
       </tr>
     <% end %>
   </tbody>

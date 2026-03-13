@@ -3,11 +3,8 @@ class Admin::ParticipantsController < ApplicationController
   before_action :check_admin                 # adminチェック
 
   def index
-    @participants = Participant.includes(:event).all
-  end
-
-  def show
-    @participant = Participant.find(params[:id])
+    @event = Event.find(params[:event_id])
+    @participants = @event.participants.all
   end
 
   private

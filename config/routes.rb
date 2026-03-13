@@ -1,7 +1,10 @@
 Rails.application.routes.draw do
   namespace :admin do
-    resources :participants, only: [:index, :show]
+    resources :events, only: [:index] do
+      resources :participants, only: [:index, :show]
+    end
   end
+
   mount RailsAdmin::Engine => '/admin', as: 'rails_admin'
   devise_for :users
 
@@ -9,13 +12,14 @@ Rails.application.routes.draw do
     resources :participants, only: [:create]
   end
 
-  # Reveal health status on /up
+  get "participants/confirm"
+
+  # health check
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # PWA routes
+  # PWA
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  get "participants/confirm"
-  # Root
+
   root "events#index"
 end

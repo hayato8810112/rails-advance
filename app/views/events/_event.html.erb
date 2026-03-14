@@ -1,14 +1,10 @@
 <div id="<%= dom_id event %>">
-  <p class="my-5">
-    <strong class="block font-medium mb-1">タイトル:</strong>
-    <%= event.title %>
-  </p>
-  <p class="my-5">
-    <strong class="block font-medium mb-1">概要:</strong>
-    <%= event.description %>
-  </p>
-  <p class="my-5">
-    <strong class="block font-medium mb-1">日付:</strong>
+<div class="card">
+  <div class="card-header">
     <%= event.date %>
-  </p>
+  </div>
+  <div class="card-body">
+    <h5 class="card-title"><%= event.title %></h5>
+    <p class="card-text"><%= event.description %></p>
+  </div>
 </div>

@@ -1,0 +1,15 @@
+<h1><%= @event.title %> の参加者一覧</h1>
+
+
+  <tbody>
+    <% @participants.each do |p| %>
+      <div class="card w-50">
+        <div class="card-body">
+          <h5 class="card-title"><%= p.name %></h5>
+          <p class="card-text"><%= p.email %></p>
+          <p class="card-text"><%= p.notes %></p>
+          <p class="card-text"><%= p.department %></p>
+        </div>
+      </div>
+    <% end %>
+  </tbody>

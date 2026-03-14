@@ -1,0 +1,15 @@
+
+
+<h1>イベント一覧</h1>
+
+<ul>
+  <% @events.each do |event| %>
+  <div class="card w-75">
+    <div class="card-body">
+      <h5 class="card-title"><%= event.title %></h5>
+      <p class="card-text"><%= event.description %></p>
+      <%= link_to event.title, admin_event_participants_path(event), class:"btn btn-primary" %>
+    </div>
+  </div>
+  <% end %>
+</ul>

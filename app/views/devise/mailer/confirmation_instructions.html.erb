@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>イベント参加確認</title>
+    <style>
+      /* メール用簡易スタイル */
+      body { font-family: Arial, sans-serif; line-height: 1.5; color: #333; }
+      .card { border: 1px solid #ddd; border-radius: 5px; padding: 20px; margin: 20px 0; }
+      .card-header { font-size: 1.5em; font-weight: bold; margin-bottom: 10px; }
+      .card-body ul { padding-left: 20px; }
+      .alert { background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; margin-bottom: 20px; }
+      a { color: #007bff; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="card-header">
+        イベント参加申込の確認
+      </div>
+      <div class="card-body">
+        <p><%= @participant.name %> 様</p>
+
+        <p>イベント「<%= @event.title %>」へのお申し込みありがとうございます。</p>
+
+        <p>当日は以下の内容で開催予定です。</p>
+        <ul>
+          <li>日時：<%= @event.date.strftime("%Y年%m月%d日（%a） %H:%M〜") %></li>
+          <li>会場：<%= @event.location %></li>
+          <li>主催：<%= @event.organizer_name %></li>
+        </ul>
+
+        <% if @participant.note.present? %>
+          <p>備考:</p>
+          <ul>
+            <li><%= @participant.note %></li>
+          </ul>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="alert">
+      <p>Welcome <%= @participant.email %>!</p>
+      <p>You can confirm your account email through the link below:</p>
+      <p>
+        <%= link_to 'Confirm my account', confirmation_url(@participant, confirmation_token: @participant.confirmation_token) %>
+      </p>
+    </div>
+  </body>
+</html>

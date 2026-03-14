@@ -1,0 +1,36 @@
+<div class="row">
+  <div class="xl-4">
+<%= form_with(model: event, class: "contents") do |form| %>
+  <% if event.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(event.errors.count, "error") %> prohibited this event from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% event.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :タイトル %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :概要 %>
+    <%= form.text_field :description,  class: "form-control" %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :日付 %>
+    <%= form.date_field :date, class: "form-control" %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "btn btn-primary col-12" %>
+  </div>
+<% end %>
+</div>
+</div>

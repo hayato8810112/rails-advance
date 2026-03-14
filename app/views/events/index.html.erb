@@ -1,0 +1,23 @@
+<% content_for :title, "Events" %>
+
+<div class="events-container">
+  <% if notice.present? %>
+    <p class="notice" id="notice"><%= notice %></p>
+  <% end %>
+
+  <% if @events.any? %>
+    <div class="events-list">
+      <% @events.each do |event| %>
+      <div class="card w-75">
+  <div class="card-body">
+    <h5 class="card-title"><%= event.title %></h5>
+          <p class="card-text"><%= truncate(event.description, length: 100) %></p>
+          <%= link_to "詳細", event, class: "btn btn-primary" %>
+        </div>
+      </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="no-events">No events found.</p>
+  <% end %>
+</div>

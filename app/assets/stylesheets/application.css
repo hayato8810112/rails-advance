@@ -1,15 +1,127 @@
-/*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
- * vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any other CSS
- * files in this directory. Styles in this file should be added after the last require_* statement.
- * It is generally better to create a new file per style scope.
- *
- *= require_tree .
- *= require_self
- */
+.event-show-container {
+  width: 60%;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.notice {
+  background-color: #e6ffed;
+  color: #2f855a;
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  font-weight: 500;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.event-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+
+.event-actions {
+  margin-top: 16px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  margin-right: 8px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.btn-edit {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.btn-edit:hover {
+  background-color: #e0e0e0;
+}
+
+.btn-back {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.btn-back:hover {
+  background-color: #e0e0e0;
+}
+
+.btn-delete {
+  background-color: #e53e3e;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #c53030;
+}
+
+.events-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.notice {
+  background-color: #e6ffed;
+  color: #2f855a;
+  padding: 8px 12px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.events-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.events-title {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.btn-new {
+  background-color: #3182ce;
+  color: white;
+}
+
+.btn-new:hover {
+  background-color: #2b6cb0;
+}
+
+.btn-show {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.btn-show:hover {
+  background-color: #e0e0e0;
+}
+
+.no-events {
+  text-align: center;
+  margin: 40px 0;
+  color: #666;
+}

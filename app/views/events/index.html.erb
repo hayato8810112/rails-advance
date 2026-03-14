@@ -8,13 +8,13 @@
   <% if @events.any? %>
     <div class="events-list">
       <% @events.each do |event| %>
-        <div class="event-card">
-          <h2 class="event-title"><%= event.title %></h2>
-          <p class="event-description"><%= truncate(event.description, length: 100) %></p>
-          <div class="event-actions">
-            <%= link_to "詳細", event, class: "btn btn-show" %>
-          </div>
+      <div class="card w-75">
+  <div class="card-body">
+    <h5 class="card-title"><%= event.title %></h5>
+          <p class="card-text"><%= truncate(event.description, length: 100) %></p>
+          <%= link_to "詳細", event, class: "btn btn-primary" %>
         </div>
+      </div>
       <% end %>
     </div>
   <% else %>

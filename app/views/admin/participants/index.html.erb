@@ -1,19 +1,15 @@
 <h1><%= @event.title %> の参加者一覧</h1>
 
-<table>
-  <thead>
-    <tr>
-      <th>名前</th>
-      <th>Email</th>
-    </tr>
-  </thead>
 
   <tbody>
     <% @participants.each do |p| %>
-      <tr>
-        <td><%= p.name %></td>
-        <td><%= p.email %></td>
-      </tr>
+      <div class="card w-50">
+        <div class="card-body">
+          <h5 class="card-title"><%= p.name %></h5>
+          <p class="card-text"><%= p.email %></p>
+          <p class="card-text"><%= p.notes %></p>
+          <p class="card-text"><%= p.department %></p>
+        </div>
+      </div>
     <% end %>
   </tbody>
-</table>

@@ -12,7 +12,7 @@ gem "bootsnap", require: false
 gem "dotenv-rails"
 gem "prism", "1.3.0"
 gem "tailwindcss-rails", "~> 3.3.1"
-gem 'devise', '~> 4.9', '>= 4.9.4'
+gem 'devise', '~> 5.0'
 gem 'rails_admin'
 gem "sprockets-rails", "~> 3.5"
 group :development, :test do

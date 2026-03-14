@@ -11,7 +11,7 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
 gem "dotenv-rails"
 gem "prism", "1.3.0"
-gem "tailwindcss-rails", "~> 3.3.1"
+gem "tailwindcss-rails", "~> 4.4.0"
 gem 'devise', '~> 4.9', '>= 4.9.4'
 gem 'rails_admin'
 gem "sprockets-rails", "~> 3.5"
